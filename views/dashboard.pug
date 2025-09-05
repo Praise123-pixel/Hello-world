@@ -1,0 +1,86 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Manager Dashboard - MWF
+  link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='/css/style.css')
+// Navbar
+nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.shadow-sm
+  .container
+    a.navbar-brand.brand-title(href='dashboard.html') MWF Ltd
+    button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav')
+      span.navbar-toggler-icon
+    #navbarNav.collapse.navbar-collapse
+      ul.navbar-nav.ms-auto
+        li.nav-item
+          a.nav-link.active(href='dashboard.html') Dashboard
+        li.nav-item
+          a.nav-link(href='register-manager.html') Add Manager
+        li.nav-item
+          a.nav-link(href='items.html') Items
+        li.nav-item
+          a.btn.btn-primary.ms-2(href='login.html') Logout
+// Dashboard Content
+section.container.py-5
+  h2.fw-bold.mb-4.text-center.brand-title Manager Dashboard
+  // Quick Stats
+  .row.g-4.mb-5
+    .col-md-4
+      .card.shadow-sm.text-center.p-4.h-100
+        i.fas.fa-user-tie.fa-2x.mb-2(style='color:#ff6219')
+        h5.fw-bold Total Managers
+        p#managersCount.fs-4.fw-semibold 12
+         form#managerForm(action='/dashboard' method='post' novalidate='')
+    .col-md-4
+      .card.shadow-sm.text-center.p-4.h-100
+        i.fas.fa-box.fa-2x.mb-2.text-primary
+        h5.fw-bold Total Items
+        p#itemsCount.fs-4.fw-semibold 45
+    .col-md-4
+      .card.shadow-sm.text-center.p-4.h-100
+        i.fas.fa-users.fa-2x.mb-2.text-success
+        h5.fw-bold Sales Agents
+        p#agentsCount.fs-4.fw-semibold 30
+  // Recent Activity
+  .card.shadow-sm.p-4.mb-5
+    h5.fw-bold.mb-3 Recent Activity
+    ul.list-group.list-group-flush
+      li.list-group-item
+        i.fas.fa-user-plus.text-success.me-2
+        |  New manager 
+        strong John Doe
+        |  registered.
+      li.list-group-item
+        i.fas.fa-box.text-primary.me-2
+        |  Item 
+        strong Laptop
+        |  added to inventory.
+      li.list-group-item
+        i.fas.fa-chart-line.text-warning.me-2
+        |  Sales agent 
+        strong Mary
+        |  closed a deal worth 
+        strong $2000
+        | .
+  // Quick Actions
+  .text-center
+    a.btn.btn-primary.m-2(href='register-manager.html')
+      i.fas.fa-user-plus
+      |  Add Manager
+    a.btn.btn-secondary.m-2(href='items.html')
+      i.fas.fa-box
+      |  View Items
+    a.btn.btn-success.m-2(href='reports.html')
+      i.fas.fa-chart-line
+      |  View Reports
+script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js')
+script.
+  // Example: Replace with real database/API values
+  document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("managersCount").textContent = 12;
+  document.getElementById("itemsCount").textContent = 45;
+  document.getElementById("agentsCount").textContent = 30;
+  });

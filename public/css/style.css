@@ -1,0 +1,17 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f8f9fa;
+}
+.brand-title {
+  font-family: "Playfair Display", serif;
+  color: #ff6219;
+}
+.card {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+.btn-primary {
+  background-color: #ff6219 !important;
+  border: none !important;
+}

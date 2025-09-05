@@ -1,0 +1,103 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Register Sales Agent - MWF
+  link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css' rel='stylesheet')
+  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css' rel='stylesheet')
+  link(href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='/css/style.css')
+// Navbar
+nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.shadow-sm
+  .container
+    a.navbar-brand.brand-title(href='dashboard.html') MWF Ltd
+    button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav')
+      span.navbar-toggler-icon
+    #navbarNav.collapse.navbar-collapse
+      ul.navbar-nav.ms-auto
+        li.nav-item
+          a.nav-link(href='dashboard.html') Dashboard
+        li.nav-item
+          a.nav-link.active(href='register-agent.html') Add Agent
+        li.nav-item
+          a.btn.btn-primary.ms-2(href='login.html') Logout
+// Register Agent Form
+section.container.py-5
+  .row.justify-content-center
+    .col-lg-7
+      .card.p-4.p-lg-5
+        .text-center.mb-4
+          i.fas.fa-user-plus.fa-3x.mb-3(style='color:#ff6219')
+          h2.brand-title.fw-bold Register Sales Agent
+          p.text-muted Fill in the details to add a new agent
+        form#agentForm(action='/sales' method='post' novalidate='')
+          .mb-3
+            label.form-label Full Name
+            input#name.form-control(type='text' required='')
+            .invalid-feedback Name is required.
+          .mb-3
+            label.form-label Email
+            input#email.form-control(type='email' required='')
+            .invalid-feedback Enter a valid email.
+          .mb-3
+            label.form-label Phone Number
+            input#phone.form-control(type='tel' required='')
+            .invalid-feedback Phone number is required.
+          .mb-3
+            label.form-label Password
+            input#password.form-control(type='password' required='')
+            .invalid-feedback
+              | Password must have uppercase, lowercase, digit, min 6 chars.
+          .mb-3
+            label.form-label Role
+            select#role.form-select(required='')
+              option(value='agent' selected='') Sales Agent
+              option(value='manager') Manager
+              option(value='admin') Admin
+          button.btn.btn-primary.w-100(type='submit')
+            i.fas.fa-user-check
+            |  Register Agent
+script.
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,}$/;
+  const form = document.getElementById("agentForm");
+  form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const name = document.getElementById("name");
+  const email = document.getElementById("email");
+  const phone = document.getElementById("phone");
+  const password = document.getElementById("password");
+  const role = document.getElementById("role");
+  let valid = true;
+  // reset
+  [name, email, phone, password, role].forEach((input) =>
+  input.classList.remove("is-invalid")
+  );
+  if (!name.value) {
+  name.classList.add("is-invalid");
+  valid = false;
+  }
+  if (!emailRegex.test(email.value)) {
+  email.classList.add("is-invalid");
+  valid = false;
+  }
+  if (!phone.value) {
+  phone.classList.add("is-invalid");
+  valid = false;
+  }
+  if (!passwordRegex.test(password.value)) {
+  password.classList.add("is-invalid");
+  valid = false;
+  }
+  if (!role.value) {
+  role.classList.add("is-invalid");
+  valid = false;
+  }
+  if (valid) {
+  alert(`✅ Agent ${name.value} registered successfully as ${role.value}!`);
+  form.reset();
+  } else {
+  alert("⚠️ Please fill out the form correctly.");
+  }
+  });
+script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js')

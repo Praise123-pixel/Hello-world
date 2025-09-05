@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register New Stock - MWF</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand brand-title" href="dashboard.html">MWF Ltd</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="inventory.html">Inventory</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="register-stock.html">Add Stock</a></li>
+                    <li class="nav-item"><a class="btn btn-primary ms-2" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Stock Form -->
+    <section class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="card p-4 p-lg-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-box-open fa-3x mb-3" style="color:#ff6219"></i>
+                        <h2 class="brand-title fw-bold">Register New Stock</h2>
+                        <p class="text-muted">Add new product to inventory</p>
+                    </div>
+                    <form action="/stock" method="post" id="stockForm" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" name="productName" id="productName" class="form-control" required />
+                            <div class="invalid-feedback">Product name is required.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select id="category" class="form-select" required>
+                                <option value="" selected disabled>Choose category</option>
+                                <option value="Chairs">Chairs</option>
+                                <option value="Tables">Tables</option>
+                                <option value="Cabinets">Cabinets</option>
+                                <option value="Shelves">Shelves</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a category.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" name="quantity" id="quantity" class="form-control" min="1" required />
+                            <div class="invalid-feedback">Quantity must be at least 1.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Unit Price (UGX)</label>
+                            <input type="number" name="price" id="price" class="form-control" min="100" required />
+                            <div class="invalid-feedback">Enter a valid price.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Upload Image</label>
+                            <input type="file" name="image" id="image" class="form-control" accept="image/*" required />
+                            <div class="invalid-feedback">Please upload a product image.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-plus-circle"></i> Add Stock
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const form = document.getElementById("stockForm");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const productName = document.getElementById("productName");
+            const category = document.getElementById("category");
+            const quantity = document.getElementById("quantity");
+            const price = document.getElementById("price");
+            const image = document.getElementById("image");
+
+            let valid = true;
+
+            [productName, category, quantity, price, image].forEach((input) =>
+                input.classList.remove("is-invalid")
+            );
+
+            if (!productName.value) {
+                productName.classList.add("is-invalid"); valid = false;
+            }
+            if (!category.value) {
+                category.classList.add("is-invalid"); valid = false;
+            }
+            if (quantity.value < 1) {
+                quantity.classList.add("is-invalid"); valid = false;
+            }
+            if (price.value < 100) {
+                price.classList.add("is-invalid"); valid = false;
+            }
+            if (!image.value) {
+                image.classList.add("is-invalid"); valid = false;
+            }
+
+            if (valid) {
+                alert(`✅ ${quantity.value} x ${productName.value} added to inventory at UGX ${price.value} each.`);
+                form.reset();
+            } else {
+                alert("⚠️ Please fill out the form correctly.");
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
