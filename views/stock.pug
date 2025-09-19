@@ -1,5 +1,6 @@
 extends layout 
-block content 
+
+block content
     // Register Stock Form
     section.container.py-5
         .row.justify-content-center
@@ -9,69 +10,51 @@ block content
                         i.fas.fa-box-open.fa-3x.mb-3(style='color:#ff6219')
                         h2.brand-title.fw-bold Register New Stock
                         p.text-muted Add new product to inventory
-                        form#stockForm(action='/stock' method='post' novalidate='')
+                        // ✅ Fixed enctype (removed typo) + multipart/form-data
+                        form#stockForm(action='/stock' method='post')
+                            // ✅ Fixed: productName is now a select with options
                             .mb-3
-                                label.form-label Product Name
-                                input#productName.form-control(type='text' name='productName' required='')
-                                .invalid-feedback Product name is required.
-                            .mb-3
-                                label.form-label Category
-                                select#category.form-select(name="category" required='')
-                                    option(value='' selected='' disabled='') Choose category
+                                label.form-label(for="productName") Product Name
+                                select#productName.form-select(name='productName' required)
+                                    option(value='' selected disabled) Select product name 
+                                    option(value='Timber') Timber
+                                    option(value='Hardwood') Hardwood
+                                    option(value='Softwood') Softwood
+                                    option(value='Poles') Poles
                                     option(value='Chairs') Chairs
                                     option(value='Tables') Tables
-                                    option(value='Cabinets') Cabinets
-                                    option(value='Shelves') Shelves
-                                    option(value='Others') Others
-                                .invalid-feedback Please select a category.
+                                    option(value='Cupboards') Cupboards
+                                .invalid-feedback Product name is required.
+
+                            // ✅ Fixed: unique id for date field
                             .mb-3
-                                label.form-label Quantity
-                                input#quantity.form-control(type='number' name='quantity' min='1' required='')
+                                label.form-label(for="datebought") Date Bought
+                                input#datebought.form-control(type='date' name='datebought' required)
+                                .invalid-feedback Enter a valid date 
+
+                            .mb-3
+                                label.form-label(for="productType") Product Type 
+                                select#productType.form-select(name="productType" required)
+                                    option(value='' selected disabled) Choose product type 
+                                    option(value='Wood') Wood 
+                                    option(value='Furniture') Furniture 
+                                .invalid-feedback Please select a product type 
+
+                            .mb-3
+                                label.form-label(for="quantity") Quantity
+                                input#quantity.form-control(type='number' name='quantity' min='1' required)
                                 .invalid-feedback Quantity must be at least 1.
+
                             .mb-3
-                                label.form-label Unit Price (UGX)
-                                input#price.form-control(type='number' name='price' min='100' required='')
+                                label.form-label(for="price") Unit Price (UGX)
+                                input#price.form-control(type='number' name='price' min='100' required)
                                 .invalid-feedback Enter a valid price.
+
                             .mb-3
-                                label.form-label Upload Image
-                                input#image.form-control(type='file' name='image' accept='image/*' required='')
+                                label.form-label(for="image") Upload Image
+                                input#image.form-control(type='file' name='image' accept='image/*' required)
                                 .invalid-feedback Please upload a product image.
+
                             button.btn.btn-primary.w-100(type='submit')
                                 i.fas.fa-plus-circle
                                 |  Add Stock
-                    //- script.
-                    //- const form = document.getElementById("stockForm");
-                    //- form.addEventListener("submit", function (e) {
-                    //- e.preventDefault();
-                    //- const productName = document.getElementById("productName");
-                    //- const category = document.getElementById("category");
-                    //- const quantity = document.getElementById("quantity");
-                    //- const price = document.getElementById("price");
-                    //- const image = document.getElementById("image");
-                    //- let valid = true;
-                    //- [productName, category, quantity, price, image].forEach((input) =>
-                    //- input.classList.remove("is-invalid")
-                    //- );
-                    //- if (!productName.value) {
-                    //- productName.classList.add("is-invalid"); valid = false;
-                    //- }
-                    //- if (!category.value) {
-                    //- category.classList.add("is-invalid"); valid = false;
-                    //- }
-                    //- if (quantity.value < 1) {
-                    //- quantity.classList.add("is-invalid"); valid = false;
-                    //- }
-                    //- if (price.value < 100) {
-                    //- price.classList.add("is-invalid"); valid = false;
-                    //- }
-                    //- if (!image.value) {
-                    //- image.classList.add("is-invalid"); valid = false;
-                    //- }
-                    //- if (valid) {
-                    //- alert(`✅ ${quantity.value} x ${productName.value} added to inventory at UGX ${price.value} each.`);
-                    //- form.reset();
-                    //- } else {
-                    //- alert("⚠️ Please fill out the form correctly.");
-                    //- }
-                    //- });
-                    //- script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js')

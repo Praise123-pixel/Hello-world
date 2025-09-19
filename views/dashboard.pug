@@ -1,86 +1,130 @@
-doctype html
-head
-  meta(charset='UTF-8')
-  meta(name='viewport' content='width=device-width, initial-scale=1.0')
-  title Manager Dashboard - MWF
-  link(href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css' rel='stylesheet')
-  link(href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css' rel='stylesheet')
-  link(href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap' rel='stylesheet')
-  link(rel='stylesheet' href='/css/style.css')
-// Navbar
+meta(charset="UTF-8")
+meta(name="viewport", content="width=device-width,initial-scale=1")
+title Manager Dashboard - MWF
+//  Bootstrap 
+link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css", rel="stylesheet")
+//  Font Awesome 
+link(href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css", rel="stylesheet")
+//  Google Fonts 
+link(href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap", rel="stylesheet")
+//  Chart.js 
+script(src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js")
+link(rel="stylesheet", href="/css/dashboard.css")
+
+//  Navbar 
 nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.shadow-sm
   .container
-    a.navbar-brand.brand-title(href='dashboard.html') MWF Ltd
-    button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav')
+    a.navbar-brand.brand-title(href="Dashboard") MWF Ltd
+    button.navbar-toggler(type="button", data-bs-toggle="collapse", data-bs-target="#navbarNav")
       span.navbar-toggler-icon
-    #navbarNav.collapse.navbar-collapse
-      ul.navbar-nav.ms-auto
+    .collapse.navbar-collapse#navbarNav
+      ul.navbar-nav.ms-auto.align-items-center
         li.nav-item
-          a.nav-link.active(href='dashboard.html') Dashboard
+          a.nav-link.active(href='/dashboard') Dashboard
         li.nav-item
-          a.nav-link(href='register-manager.html') Add Manager
+          a.nav-link(href='/stock') Stock 
         li.nav-item
-          a.nav-link(href='items.html') Items
+          a.nav-link(href='/stocklist') Stock List 
         li.nav-item
-          a.btn.btn-primary.ms-2(href='login.html') Logout
-// Dashboard Content
+          a.btn.btn-outline-light.ms-3(href='/sales') Sales 
+        li.nav-item
+          a.nav-link.active(href='/saleslist') Sales List
+        li.nav-item
+          a.nav-link.active(href='/getusers') Get Users 
+        li.nav-item
+          a.btn.btn-primary.ms-2(href='/form') Logout  
+
+//  Dashboard Content 
 section.container.py-5
   h2.fw-bold.mb-4.text-center.brand-title Manager Dashboard
-  // Quick Stats
-  .row.g-4.mb-5
-    .col-md-4
-      .card.shadow-sm.text-center.p-4.h-100
-        i.fas.fa-user-tie.fa-2x.mb-2(style='color:#ff6219')
-        h5.fw-bold Total Managers
-        p#managersCount.fs-4.fw-semibold 12
-         form#managerForm(action='/dashboard' method='post' novalidate='')
-    .col-md-4
-      .card.shadow-sm.text-center.p-4.h-100
-        i.fas.fa-box.fa-2x.mb-2.text-primary
-        h5.fw-bold Total Items
-        p#itemsCount.fs-4.fw-semibold 45
-    .col-md-4
-      .card.shadow-sm.text-center.p-4.h-100
-        i.fas.fa-users.fa-2x.mb-2.text-success
-        h5.fw-bold Sales Agents
-        p#agentsCount.fs-4.fw-semibold 30
-  // Recent Activity
-  .card.shadow-sm.p-4.mb-5
-    h5.fw-bold.mb-3 Recent Activity
-    ul.list-group.list-group-flush
-      li.list-group-item
-        i.fas.fa-user-plus.text-success.me-2
-        |  New manager 
-        strong John Doe
-        |  registered.
-      li.list-group-item
-        i.fas.fa-box.text-primary.me-2
-        |  Item 
-        strong Laptop
-        |  added to inventory.
-      li.list-group-item
-        i.fas.fa-chart-line.text-warning.me-2
-        |  Sales agent 
-        strong Mary
-        |  closed a deal worth 
-        strong $2000
-        | .
-  // Quick Actions
-  .text-center
-    a.btn.btn-primary.m-2(href='register-manager.html')
-      i.fas.fa-user-plus
-      |  Add Manager
-    a.btn.btn-secondary.m-2(href='items.html')
-      i.fas.fa-box
-      |  View Items
-    a.btn.btn-success.m-2(href='reports.html')
-      i.fas.fa-chart-line
-      |  View Reports
-script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js')
-script.
-  // Example: Replace with real database/API values
-  document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("managersCount").textContent = 12;
-  document.getElementById("itemsCount").textContent = 45;
-  document.getElementById("agentsCount").textContent = 30;
-  });
+
+  //  Top stats 
+  .row.g-4.mb-4#statsRow
+    .col-md-3
+      .card.shadow-sm.p-3.text-center.h-100
+        .small-muted Total Managers
+        .stat#managersCount —
+    .col-md-3
+      .card.shadow-sm.p-3.text-center.h-100
+        .small-muted Total Items
+        .stat#itemsCount —
+    .col-md-3
+      .card.shadow-sm.p-3.text-center.h-100
+        .small-muted Sales Agents
+        .stat#agentsCount —
+    .col-md-3
+      .card.shadow-sm.p-3.text-center.h-100
+        .small-muted Total Sales (USD)
+        .stat#salesTotal —
+
+  //  Charts and Activity 
+  .row.gy-4
+    .col-lg-8
+      .card.shadow-sm.p-4.mb-4
+        h5.fw-bold.mb-3 Sales Over Time
+        .chart-wrap
+          canvas#salesChart
+
+      .card.shadow-sm.p-4.mb-4
+        h3 Purchase Costs
+        p#purchaseCost for Timber: #{new Intl.NumberFormat().format(totalExpenseTimber.totalCost)} Shs
+        p#purchaseCost for Poles: #{new Intl.NumberFormat().format(totalExpenseTimber.totalCost)} Shs
+        p#purchaseCost for Softwood: #{new Intl.NumberFormat().format(totalExpenseTimber.totalCost)} Shs
+        p#purchaseCost for Hardwood: #{new Intl.NumberFormat().format(totalExpenseTimber.totalCost)} Shs
+        h5#purchaseCost Total Expenses: #{new Intl.NumberFormat().format(totalExpenseTimber.totalCost)}
+        .chart-wrap
+          canvas#stockPie
+
+      .card.shadow-sm.p-4.mb-4
+        h5.fw-bold.mb-3 Items
+        .table-responsive
+          table.table.table-striped#itemsTable
+            thead
+              tr
+                th Name
+                th SKU
+                th Category
+                th Qty
+            tbody
+              //  populated dynamically 
+
+    .col-lg-4
+      //  Forms to capture data 
+      .card.shadow-sm.p-3.mb-4.form-section
+        h6.mb-3 Add Item
+        form#addItemForm
+          .mb-2
+            input.form-control(name="name", placeholder="Item name", required)
+          .mb-2
+            input.form-control(name="sku", placeholder="SKU", required)
+          .mb-2
+            input.form-control(type="number", name="quantity", placeholder="Quantity", min="0", required)
+          .mb-2
+            input.form-control(name="category", placeholder="Category", required)
+          button.btn.btn-primary.w-100(type="submit").
+            Save Item
+            
+      .card.shadow-sm.p-3.mb-4.form-section
+        h6.mb-3 Record Sale
+        form#addSaleForm
+          .mb-2
+            select.form-select#saleItemSelect(name="itemId", required)
+              option(value) Select item...
+          .mb-2
+            input.form-control(type="number", name="quantity", placeholder="Quantity sold", min="1", required)
+          .mb-2
+            input.form-control(name="agent", placeholder="Agent name", required)
+          .mb-2
+            input.form-control(type="number", name="amount", placeholder="Amount (USD)", step="0.01", min="0", required)
+          button.btn.btn-success.w-100(type="submit").
+            Record Sale
+            
+      .card.shadow-sm.p-3
+        h6.mb-3 Recent Activity
+        ul.list-group#activityList
+          //  loaded from API 
+
+//  Bootstrap bundle 
+script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js")
+script(src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js")
+script(src="/js/dashboard.js")

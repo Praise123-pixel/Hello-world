@@ -11,17 +11,17 @@ head
 // Navbar
 nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.shadow-sm
   .container
-    a.navbar-brand.brand-title(href='dashboard.html') MWF Ltd
+    a.navbar-brand.brand-title(href='Login Form') MWF Ltd
     button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav')
       span.navbar-toggler-icon
     #navbarNav.collapse.navbar-collapse
       ul.navbar-nav.ms-auto
         li.nav-item
-          a.nav-link(href='dashboard.html') Dashboard
+          a.nav-link(href='/dashboard') Dashboard
         li.nav-item
-          a.nav-link.active(href='register-manager.html') Add Manager
+          a.nav-link.active(href='/saleslist') Sales List 
         li.nav-item
-          a.btn.btn-primary.ms-2(href='login.html') Logout
+          a.btn.btn-primary.ms-2(href='/login') Login
 // Register Manager Form
 section.container.py-5
   .row.justify-content-center
@@ -29,7 +29,7 @@ section.container.py-5
       .card.p-4.p-lg-5
         .text-center.mb-4
           i.fas.fa-user-tie.fa-3x.mb-3(style='color:#ff6219')
-          h2.brand-title.fw-bold Register Manager
+          h2.brand-title.fw-bold Login Form
           p.text-muted Fill in the details to add a new manager
         form#managerForm(action='/login' method='post' novalidate='')
           .mb-3
@@ -41,20 +41,10 @@ section.container.py-5
             input#email.form-control(type='email' name='email' required='')
             .invalid-feedback Enter a valid email.
           .mb-3
-            label.form-label Phone-number
-            input#phoneNumber.form-control(type='text' name='phoneNumber' required='')
-            .invalid-feedback Phone-number is required.
-          .mb-3
             label.form-label Password
             input#password.form-control(type='password' name='password' required='')
             .invalid-feedback
               | Password must have uppercase, lowercase, digit, min 6 chars.
-          .mb-3
-            label.form-label Role
-            select#role.form-select(required='')
-              option(value='manager' selected='') Manager
-              option(value='admin') Admin
-              option(value='agent') Sales Agent
           button.btn.btn-primary.w-100(type='submit')
             i.fas.fa-user-check
             |  Register Manager

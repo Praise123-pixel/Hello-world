@@ -1,24 +1,33 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
+const passportLocalMongoose = require("passport-local-mongoose");
 
 const formSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true
+    required: true,
   },
+  //  phone: {
+  //   type: String,
+  //   required: true
+  // },
   email: {
     type: String,
     required: true,
     unique: true,
-    trim: true
+    trim: true,
   },
   password: {
     type: String,
-    required: true
+    required: true,
   },
-//   role: {
-//     type: String,
-//     required: true
-//   }
+  role: {
+    type: String,
+    required: true,
+    // default: "manager"
+  },
 });
 
-module.exports = mongoose.model('UserModels', formSchema);
+formSchema.plugin(passportLocalMongoose, {
+  usernameField:"email",
+});
+module.exports = mongoose.model("UserModel", formSchema);

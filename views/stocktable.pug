@@ -1,0 +1,85 @@
+meta(charset="UTF-8")
+meta(name="viewport", content="width=device-width,initial-scale=1")
+title Inventory - MWF
+link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css", rel="stylesheet")
+link(href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css", rel="stylesheet")
+link(href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap", rel="stylesheet")
+link(rel="stylesheet", href="/css/style.css")
+
+// Navbar 
+nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.shadow-sm
+  .container
+    a.navbar-brand.brand-title(href="/stocklist") MWF Ltd
+    button.navbar-toggler(type="button", data-bs-toggle="collapse", data-bs-target="#navbarNav")
+      span.navbar-toggler-icon
+    .collapse.navbar-collapse#navbarNav
+      ul.navbar-nav.ms-auto
+        li.nav-item
+          a.nav-link.active(href='/dashboard') Dashboard 
+        li.nav-item
+          a.nav-link(href='/addsales') Add Sales 
+        li.nav-item
+          a.nav-link(href='/stock') Stock  
+        li.nav-item
+          a.nav-link(href='/stocklist') Stock List  
+        li.nav-item
+          a.nav-link(href='/manager') Manager 
+        li.nav-item
+          a.btn.btn-primary.ms-2(href='/form') Logout   
+
+// Inventory Table 
+section.container.py-5
+  .row.justify-content-center
+    .col-lg-10
+      .card.p-4.p-lg-5.shadow-sm
+        .d-flex.justify-content-between.align-items-center.mb-4
+          h2.brand-title.fw-bold Stock Inventory
+          a.btn.btn-success(href="/stock")
+            i.fas.fa-plus-circle
+            |  Add New Stock
+
+        .table-responsive
+          table.table.table-striped.table-hover.align-middle
+            thead.table-dark
+              tr
+                th Product Name
+                th Date Bought
+                th Product Type
+                th Quantity
+                th Price 
+                th Image  
+                th Stock Status
+                th Edit 
+                th Delete
+            tbody#stockTableBody
+              if items && items.length
+                each item in items
+                  tr
+                    td #{item.productName}
+                    td #{moment(item.datebought).format("DD-MM-YYYY")}
+                    td #{item.productType}
+                    td #{item.quantity}
+                    td #{item.price}
+                    td
+                      if item.image
+                        img(src=item.image, alt="Product Image", width="50", height="50")
+                      else
+                        span.text-muted No Image
+                    td
+                      if item.quantity <= 5
+                        span.badge.bg-warning.text-dark Low Stock
+                      else
+                        span.badge.bg-warning.text-dark In Stock
+                    td
+                      a.btn.btn-warning.btn-sm(href=`/editstock/${item._id}`)
+                        i.fas.fa-edit
+                        |  Edit 
+                    td
+                      form(method='post', action='/deletestock')
+                        input(type="hidden", name='id', value=item._id)
+                        button.btn.btn-danger.btn-sm(type='submit')
+                          i.fas.fa-trash
+                          |  Delete
+              else
+                tr
+                  td.text-center(colspan="9") No stock items available.

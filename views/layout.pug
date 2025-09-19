@@ -10,16 +10,24 @@ head
 // Navbar
 nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.shadow-sm
   .container
-    a.navbar-brand.brand-title(href='dashboard.html') MWF Ltd
+    a.navbar-brand.brand-title(href="Register-Stock") MWF Ltd
     button.navbar-toggler(type='button' data-bs-toggle='collapse' data-bs-target='#navbarNav')
       span.navbar-toggler-icon
     #navbarNav.collapse.navbar-collapse
       ul.navbar-nav.ms-auto
         li.nav-item
-          a.nav-link(href='inventory.html') Inventory
+          a.nav-link(href='/dashboard') Dashboard 
         li.nav-item
-          a.nav-link.active(href='register-stock.html') Add Stock
+          a.nav-link.active(href='/stock') Stock 
         li.nav-item
-          a.btn.btn-primary.ms-2(href='login.html') Logout
+          a.nav-link.active(href='/stocklist') Stock List
+        li.nav-item
+        a.nav-link.active(href='/sales') Sales
+        li.nav-item
+          a.nav-link.active(href='/saleslist') Sales List
+        li.nav-item
+          a.nav-link.active(href='/getusers') Get Users 
+        li.nav-item
+          a.btn.btn-primary.ms-2(href='/form') Logout
 body 
     block content           

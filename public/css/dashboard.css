@@ -1,0 +1,25 @@
+/* small inline styles just to keep layout tidy if you don't have CSS yet */
+.brand-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+}
+
+.card .stat {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.form-section {
+  border: 1px solid #eee;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+.chart-wrap {
+  min-height: 270px;
+}
+
+.small-muted {
+  font-size: 0.9rem;
+  color: #6c757d;
+}

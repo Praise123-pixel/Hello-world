@@ -1,0 +1,45 @@
+extends layout 
+block content 
+    section.container.py-5
+        .row.justify-content-center
+            .col-lg-7
+                .card.p-4.p-lg-5
+                    .text-center.mb-4
+                        i.fas.fa-box-open.fa-3x.mb-3(style='color:#ff6219')
+                        h2.brand-title.fw-bold Edit Stock Form
+                        p.text-muted Edit product details
+                        form#stockForm(action=`/editstock/${item._id}?_method=PUT` method='POST' novalidate)
+                            .mb-3
+                                label.form-label(for="productName") Product Name
+                                input#productName.form-control(type='text' name='productName' value=item.productName required)
+                                .invalid-feedback Product name is required.
+                            .mb-3
+                                label.form-label Category
+                                select#category.form-select(name="category" required)
+                                    option(value='' disabled selected) Choose category
+                                    option(value='Chairs', selected=item.category=='Chairs') Chairs
+                                    option(value='Tables', selected=item.category=='Tables') Tables
+                                    option(value='Cabinets', selected=item.category=='Cabinets') Cabinets
+                                    option(value='Shelves', selected=item.category=='Shelves') Shelves
+                                    option(value='Others', selected=item.category=='Others') Others
+                                .invalid-feedback Please select a category.
+                            .mb-3
+                                label.form-label Quantity
+                                input#quantity.form-control(type='number' name='quantity' min='1' value=item.quantity required)
+                                .invalid-feedback Quantity must be at least 1.
+                            .mb-3
+                                label.form-label Unit Price (UGX)
+                                input#price.form-control(type='number' name='price' min='100' value=item.price required)
+                                .invalid-feedback Enter a valid price.
+                            .mb-3
+                                label.form-label Date 
+                                input#date.form-control(type='date' name='date' value=item.date ? item.date.toISOString().split('T')[0] : '' required)
+                                .invalid-feedback Enter a valid date.
+                            .mb-3
+                                label.form-label Upload Image
+                                input#image.form-control(type='file' name='image' accept='image/*')
+                                .invalid-feedback Please upload a product image.
+
+                            button.btn.btn-primary.w-100(type="submit")
+                                i.fas.fa-save
+                                |  Update Stock

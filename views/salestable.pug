@@ -1,0 +1,88 @@
+meta(charset="UTF-8")
+meta(name="viewport", content="width=device-width,initial-scale=1")
+title Sales Records - MWF
+link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css", rel="stylesheet")
+link(href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css", rel="stylesheet")
+link(href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap", rel="stylesheet")
+link(rel="stylesheet", href="/css/style.css")
+
+// Navbar
+nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.shadow-sm
+  .container
+    a.navbar-brand.brand-title(href="salestable") MWF Ltd
+    button.navbar-toggler(type="button", data-bs-toggle="collapse", data-bs-target="#navbarNav")
+      span.navbar-toggler-icon
+    .collapse.navbar-collapse#navbarNav
+      ul.navbar-nav.ms-auto
+        li.nav-item
+          a.nav-link(href='/dashboard.html') Dashboard
+        li.nav-item
+          a.nav-link(href='/addsales') Add Sales
+        li.nav-item
+          a.nav-link.active(href='/stock') Stock 
+        li.nav-item
+          a.nav-link.active(href='/stocklist') Stock List 
+        li.nav-item
+          a.nav-link.active(href='/manager') Manager 
+        li.nav-item
+          a.btn.btn-primary.ms-2(href='/form') Logout
+
+// Sales Records Table
+section.container.py-5
+  .row.justify-content-center
+    .col-lg-11
+      .card.p-4.p-lg-5.shadow-sm
+        .d-flex.justify-content-between.align-items-center.mb-4
+          h2.brand-title.fw-bold Sales Records
+          a.btn.btn-success(href="/addsales")
+            i.fas.fa-plus-circle
+            |  Add New Sale
+
+        .table-responsive
+          table.table.table-striped.table-hover.align-middle
+            thead.table-dark
+              tr
+                th Product Type
+                th Product Name
+                th Customer Name 
+                th Quantity
+                th Unit Price 
+                th Total Price 
+                th Transport 
+                th Payment Type
+                th Sales Agent
+                th Date
+                if currentUser.role === "manager"
+                  th Update 
+                  th Delete 
+                else
+                  th Receipt
+            tbody#salesTableBody
+              if sales.length
+                each sale in sales
+                  tr
+                    td #{sale.producttype}
+                    td #{sale.productname}
+                    td #{sale.customername}
+                    td #{sale.quantity}
+                    td #{sale.unitPrice}
+                    td #{sale.totalPrice}
+                    td #{sale.transportCheck}
+                    td #{sale.paymenttype}
+                    td #{sale.salesAgent && sale.salesAgent.name ? sale.salesAgent.name : 'Unknown'}
+                    td #{sale.createdAt ? new Date(sale.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }) : 'No date'}
+                    if currentUser.role === "manager"
+                      td
+                        a.btn.btn-warning(href=`/editsale/${sale._id}`) Edit
+                      td
+                        form(method='post', action="/deletesale")
+                          input(type="hidden", name='id', value=sale._id)
+                          button.btn.btn-danger.btn-block(type='submit') Delete
+                    else
+                      td
+                        a.btn.btn-dark(href=`/getReceipt/${sale._id}`) Generate Receipt
+              else
+                tr
+                  td(colspan="12").text-center No sales found.
+
+script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js")
